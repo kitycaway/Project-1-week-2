@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English – Web Project Week 2 · April 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Mulish:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #ffffff;
+    --card: #f3f0eb;
+    --accent: #c9492c;
+    --accent2: #1a4a8a;
+    --accent3: #2e7d4f;
+    --text: #1a1814;
+    --muted: #6b6460;
+    --border: #e0d9d0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Mulish', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--accent2);
+    color: white;
+    padding: 80px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 em { color: #ffd166; font-style: italic; }
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 580px;
+    margin: 0 auto 40px;
+    position: relative;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 28px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--accent2);
+    padding: 12px 24px;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-bottom: 3px solid var(--accent);
+  }
+  nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  nav a:hover { color: white; background: rgba(255,255,255,0.12); }
+
+  /* SECTION */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 72px 24px;
+  }
+  .section-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 44px;
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-tag {
+    background: var(--accent);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 6px;
+    writing-mode: horizontal-tb;
+    white-space: nowrap;
+    height: fit-content;
+    margin-top: 6px;
+  }
+  .section-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--accent2);
+  }
+  .section-info .objetivo {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+    max-width: 680px;
+  }
+
+  /* CONTENT CARD */
+  .content-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .content-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 10px;
+  }
+  .content-block p {
+    font-size: 0.93rem;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  /* TOPICS GRID */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: all 0.2s;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  }
+  .topic-card:hover {
+    border-color: var(--accent2);
+    box-shadow: 0 4px 16px rgba(26,74,138,0.1);
+    transform: translateY(-2px);
+  }
+  .topic-icon { font-size: 1.5rem; margin-bottom: 10px; }
+  .topic-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .topic-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .topic-card code {
+    background: var(--card);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-family: monospace;
+  }
+
+  /* EXAMPLES BOX */
+  .examples {
+    background: #eef4ff;
+    border: 1px solid #c5d8f5;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+  }
+  .examples h4 { font-size: 0.85rem; font-weight: 700; color: var(--accent2); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .examples ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .examples li { font-size: 0.88rem; color: var(--text); }
+  .examples li::before { content: '→ '; color: var(--accent); font-weight: 700; }
+
+  /* VIDEO LIST */
+  .video-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .video-list li { display: flex; align-items: center; gap: 12px; }
+  .video-num {
+    background: var(--accent2);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    min-width: 32px;
+    height: 24px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .video-list a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s;
+    word-break: break-all;
+  }
+  .video-list a:hover { color: var(--accent); }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* SECTION COLOR VARIANTS */
+  .prog { border-left: 4px solid var(--accent); }
+  .prop { border-left: 4px solid var(--accent3); }
+
+  /* COPY NOTE */
+  .copy-note {
+    background: #fff8e8;
+    border: 1px solid #f5d87a;
+    color: #7a5a00;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 0.85rem;
+    text-align: center;
+    max-width: 1100px;
+    margin: 20px auto;
+  }
+
+  /* PART DIVIDER */
+  .part-header {
+    background: var(--card);
+    border-top: 3px solid var(--accent3);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .part-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--accent3);
+    margin-bottom: 6px;
+  }
+  .part-header p { font-size: 0.9rem; color: var(--muted); }
+
+  footer {
+    background: var(--accent2);
+    color: rgba(255,255,255,0.7);
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+  footer strong { color: #ffd166; }
+
+  @media (max-width: 600px) {
+    .section-header { grid-template-columns: 1fr; }
+    .section-tag { width: fit-content; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Web Project · Week 2 · April 2026</div>
+  <h1>English<br><em>Language & Grammar</em></h1>
+  <p>Grammar progressions, verb tenses, modal verbs, and daily language skills — all in one place.</p>
+  <div class="hero-meta">
+    <span>📘 11 Grammar Progressions</span>
+    <span>📗 5 Formative Purposes</span>
+    <span>🎬 80+ Support Videos</span>
+  </div>
+</section>
+
+  
+
+<!-- NAV -->
+<nav>
+  <a href="#prog1">Prog. 1</a>
+  <a href="#prog2">Prog. 2</a>
+  <a href="#prog3">Prog. 3</a>
+  <a href="#prog4">Prog. 4</a>
+  <a href="#prog5">Prog. 5</a>
+  <a href="#prog6">Prog. 6</a>
+  <a href="#prog7">Prog. 7</a>
+  <a href="#prog8">Prog. 8</a>
+  <a href="#prog9">Prog. 9</a>
+  <a href="#prog10">Prog. 10</a>
+  <a href="#prog11">Prog. 11</a>
+  <a href="#pf1">PF 1</a>
+  <a href="#pf2">PF 2</a>
+  <a href="#pf3">PF 3</a>
+  <a href="#pf4">PF 4</a>
+  <a href="#pf5">PF 5</a>
+</nav>
+
+<!-- ===== PROGRESSIONS ===== -->
+
+<!-- PROG 1 -->
+<section class="section prog" id="prog1">
+  <div class="section-header">
+    <div class="section-tag">Prog. 1</div>
+    <div class="section-info">
+      <h2>Used To — Past Habits & Customs</h2>
+      <div class="objetivo">Participates through real or fictional role-play situations to interpret the verbal form "used to" that describes past habits and customs.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">📖</div>
+      <h4>What is "Used To"?</h4>
+      <p><code>Used to</code> describes something that happened regularly in the past but no longer happens now. It expresses past habits or states that have changed.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">✅</div>
+      <h4>Structure</h4>
+      <p>Affirmative: <code>Subject + used to + verb</code><br>Negative: <code>Subject + didn't use to + verb</code><br>Question: <code>Did + subject + use to + verb?</code></p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔀</div>
+      <h4>Used To vs. Be Used To vs. Get Used To</h4>
+      <p><strong>Used to</strong> = past habit · <strong>Be used to</strong> = accustomed to something now · <strong>Get used to</strong> = process of becoming accustomed.</p>
+    </div>
+  </div>
+
+  <div class="examples">
+    <h4>Quick Examples</h4>
+    <ul>
+      <li>I used to play soccer every Sunday. (past habit — I don't anymore)</li>
+      <li>She didn't use to like coffee. (past state — now she does)</li>
+      <li>Did you use to live in Tijuana? (question about the past)</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Progression 1</h3>
+    <ul class="video-list">
+      <li><span class="video-num">1</span><a href="https://youtu.be/kR003tewFXQ" target="_blank">Usos de Used to</a></li>
+      <li><span class="video-num">1.1</span><a href="https://youtu.be/bcf3cEwGA2k" target="_blank">Cómo usar Used to</a></li>
+      <li><span class="video-num">1.2</span><a href="https://youtu.be/Am4msuV3n74" target="_blank">Uso de: Used to, Be used to, Get used to</a></li>
+      <li><span class="video-num">1.3</span><a href="https://youtu.be/EvjdYDhyfv4" target="_blank">How to use "Used to" in English</a></li>
+      <li><span class="video-num">1.4</span><a href="https://youtu.be/mBTTkhAWNAQ" target="_blank">Cómo usar el verbo used to en inglés</a></li>
+      <li><span class="video-num">1.5</span><a href="https://youtu.be/YHM5yh9WhgM" target="_blank">¿Cómo usar used to en inglés?</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PROG 2 -->
+<section class="section prog" id="prog2">
+  <div class="section-header">
+    <div class="section-tag">Prog. 2</div>
+    <div class="section-info">
+      <h2>Past Participle — Regular & Irregular Verbs</h2>
+      <div class="objetivo">Uses the past participle of regular and irregular verbs to structure oral and written expressions in different verb tenses, through travel itineraries and other strategies.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">📚</div>
+      <h4>What is the Past Participle?</h4>
+      <p>The past participle is the third form of a verb (V3). Used in perfect tenses, passive voice, and as adjectives. Example: <code>go → went → gone</code></p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📝</div>
+      <h4>Regular Verbs</h4>
+      <p>Add <code>-ed</code> to form the past participle: <code>walk → walked</code>, <code>play → played</code>, <code>visit → visited</code>. Same form as simple past.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔤</div>
+      <h4>Irregular Verbs</h4>
+      <p>Must be memorized individually: <code>be → been</code>, <code>have → had</code>, <code>see → seen</code>, <code>write → written</code>, <code>eat → eaten</code>.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">✈️</div>
+      <h4>Travel Itinerary Context</h4>
+      <p>Used in sentences like: "I have visited Paris," "We have booked the hotel," "She has packed her bags." Perfect tense + travel vocabulary.</p>
+    </div>
+  </div>
+
+  <div class="examples">
+    <h4>Quick Examples</h4>
+    <ul>
+      <li>I have never eaten sushi. (Present Perfect)</li>
+      <li>The letter was written by Maria. (Passive Voice)</li>
+      <li>We have already booked our flights to Cancún.</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Progression 2</h3>
+    <ul class="video-list">
+      <li><span class="video-num">2</span><a href="https://youtu.be/hTOaxbVbvvk" target="_blank">¿Qué es el pasado participio? Lista de verbos en pasado</a></li>
+      <li><span class="video-num">2.1</span><a href="https://youtu.be/t7xY2RvoFWE" target="_blank">Cómo usar el participio pasado en inglés</a></li>
+      <li><span class="video-num">2.2</span><a href="https://youtu.be/KTo74zOfjPU" target="_blank">Pasado participio en inglés</a></li>
+      <li><span class="video-num">2.3</span><a href="https://youtu.be/fDQZinXAGgc" target="_blank">Verbos regulares e irregulares en el pasado participio</a></li>
+      <li><span class="video-num">2.4</span><a href="https://youtu.be/_Z9R8tGkCB0" target="_blank">Cómo usar el pasado participio y pasado simple</a></li>
+      <li><span class="video-num">2.5</span><a href="https://youtu.be/kGywaX9x5ys" target="_blank">Past participle. El participio en inglés.</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PROG 3 -->
+<section class="section prog" id="prog3">
+  <div class="section-header">
+    <div class="section-tag">Prog. 3</div>
+    <div class="section-info">
+      <h2>Must & Have To — Obligations & Responsibilities</h2>
+      <div class="objetivo">Chooses modal verbs must or have to to express responsibilities and obligations, through the creation of to-do lists and other strategies.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">📋</div>
+      <h4>Must</h4>
+      <p>Expresses strong obligation or necessity, often from the speaker's point of view. Also used for logical deduction: <code>You must be tired.</code></p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📌</div>
+      <h4>Have To</h4>
+      <p>Expresses external obligation — rules, laws, requirements. <code>I have to wear a uniform at school.</code> Works in all tenses (had to, will have to).</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🚫</div>
+      <h4>Mustn't vs. Don't Have To</h4>
+      <p><code>Mustn't</code> = it is forbidden / not allowed. <code>Don't have to</code> = it's not necessary (but you can if you want). Very different meanings!</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">✅</div>
+      <h4>To-Do List Context</h4>
+      <p>Perfect for writing obligations: "I must finish my homework," "She has to attend the meeting," "We must not be late to the exam."</p>
+    </div>
+  </div>
+
+  <div class="examples">
+    <h4>Quick Examples</h4>
+    <ul>
+      <li>You must study for the exam — it's tomorrow!</li>
+      <li>I have to wake up at 6 AM on weekdays.</li>
+      <li>You mustn't use your phone during the test.</li>
+      <li>You don't have to come — it's optional.</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Progression 3</h3>
+    <ul class="video-list">
+      <li><span class="video-num">3</span><a href="https://youtu.be/5KJLbX4cOo0" target="_blank">Cómo usar must en inglés</a></li>
+      <li><span class="video-num">3.1</span><a href="https://youtu.be/3daP7PTWigY" target="_blank">Aprende en inglés los modales: Must and have to</a></li>
+      <li><span class="video-num">3.2</span><a href="https://youtu.be/WGQIIBKf0I4" target="_blank">Diferencias must, have to, mustn't, you don't have to</a></li>
+      <li><span class="video-num">3.3</span><a href="https://youtu.be/kSqRpdQWJII" target="_blank">Must vs Have to</a></li>
+      <li><span class="video-num">3.4</span><a href="https://youtu.be/_8SfuVrHuLE" target="_blank">Must vs Should</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PROG 4 -->
+<section class="section prog" id="prog4">
+  <div class="section-header">
+    <div class="section-tag">Prog. 4</div>
+    <div class="section-info">
+      <h2>Should & Ought To — Giving Recommendations</h2>
+      <div class="objetivo">Uses modal verbs should and ought to to make recommendations to peers, family, and community through role play and other strategies.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">💡</div>
+      <h4>Should</h4>
+      <p>Used to give advice or recommendations. Weaker than <code>must</code> — it suggests what is a good idea. <code>You should drink more water.</code></p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔄</div>
+      <h4>Ought To</h4>
+      <p>Similar to <code>should</code> but slightly more formal. Expresses moral obligation or expectation. <code>She ought to apologize.</code></p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🎭</div>
+      <h4>Role Play Context</h4>
+      <p>Useful in scenarios like: doctor-patient, teacher-student, friend giving advice. "If you feel sick, you should see a doctor."</p>
+    </div>
+  </div>
+
+  <div class="examples">
+    <h4>Quick Examples</h4>
+    <ul>
+      <li>You should exercise at least 30 minutes a day.</li>
+      <li>He ought to call his parents more often.</li>
+      <li>You shouldn't eat so much junk food.</li>
+      <li>They ought to respect the school rules.</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Progression 4</h3>
+    <ul class="video-list">
+      <li><span class="video-num">4</span><a href="https://youtu.be/btVmyidsjWA" target="_blank">Cómo usar should y shouldn't</a></li>
+      <li><span class="video-num">4.1</span><a href="https://youtu.be/PcPLWSOEVhs" target="_blank">Verbo modal should: significado, uso y ejemplos</a></li>
+      <li><span class="video-num">4.2</span><a href="https://youtu.be/AFGahFyNfLI" target="_blank">Modal "Ought to"</a></li>
+      <li><span class="video-num">4.3</span><a href="https://youtu.be/dZgnAEURiC4" target="_blank">Should vs Ought to</a></li>
+      <li><span class="video-num">4.4</span><a href="https://youtu.be/y4NDTWAHl3A" target="_blank">Tener que / ought to</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PROG 5 -->
+<section class="section prog" id="prog5">
+  <div class="section-header">
+    <div class="section-tag">Prog. 5</div>
+    <div class="section-info">
+      <h2>Would & Will — Formal Requests & Future Ideas</h2>
+      <div class="objetivo">Practices expressing formal and polite ideas and requests for the future using modal verbs would and will, through comic strips and other strategies.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">🎩</div>
+      <h4>Would — Polite Requests</h4>
+      <p><code>Would</code> is used for polite requests, hypothetical situations, and preferences. More formal and indirect than <code>will</code>. <code>Would you help me?</code></p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔮</div>
+      <h4>Will — Future Decisions</h4>
+      <p><code>Will</code> expresses spontaneous decisions, promises, and predictions. <code>I'll call you later.</code> Often used with future time expressions.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📖</div>
+      <h4>Comic Strip Context</h4>
+      <p>Great for creating dialogue in stories: characters making promises, requests, and future predictions. "I will save you!" / "Would you like some help?"</p>
+    </div>
+  </div>
+
+  <div class="examples">
+    <h4>Quick Examples</h4>
+    <ul>
+      <li>Would you like a cup of tea? (polite offer)</li>
+      <li>I will study harder next semester. (promise)</li>
+      <li>Would you mind closing the window? (formal request)</li>
+      <li>I think it will rain tomorrow. (prediction)</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Progression 5</h3>
+    <ul class="video-list">
+      <li><span class="video-num">5</span><a href="https://youtu.be/P6qfbVCqiP0" target="_blank">Usos de would en inglés</a></li>
+      <li><span class="video-num">5.1</span><a href="https://youtu.be/m3P0CqjcSQg" target="_blank">Así se usa el verbo modal Would en inglés</a></li>
+      <li><span class="video-num">5.2</span><a href="https://youtu.be/btVmyidsjWA" target="_blank">Cómo usar should y shouldn't</a></li>
+      <li><span class="video-num">5.3</span><a href="https://youtu.be/vFQlDu_7XmY" target="_blank">Futuro Will</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PROG 6 -->
+<section class="section prog" id="prog6">
+  <div class="section-header">
+    <div class="section-tag">Prog. 6</div>
+    <div class="section-info">
+      <h2>Simple Future with Will — Predictions</h2>
+      <div class="objetivo">Uses the simple future with the auxiliary Will and future time expressions (tomorrow, next year, tonight, after class) in affirmative form to express future predictions, through comic strips.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">🔭</div>
+      <h4>Simple Future with Will</h4>
+      <p>Structure: <code>Subject + will + base verb</code>. Used for predictions, promises, and spontaneous decisions. Negative: <code>won't</code> (will not).</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📅</div>
+      <h4>Time Expressions</h4>
+      <p><code>tomorrow</code> · <code>next week/year</code> · <code>tonight</code> · <code>after class</code> · <code>soon</code> · <code>in 10 years</code> · <code>next Monday</code></p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🌤️</div>
+      <h4>Making Predictions</h4>
+      <p>Used to predict what we think will happen based on evidence or opinion: "It will be cold tomorrow." "Technology will change our lives."</p>
+    </div>
+  </div>
+
+  <div class="examples">
+    <h4>Quick Examples</h4>
+    <ul>
+      <li>I will travel to Japan next year.</li>
+      <li>She won't be at school tomorrow.</li>
+      <li>They will graduate in two years.</li>
+      <li>It will probably rain tonight.</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Progression 6</h3>
+    <ul class="video-list">
+      <li><span class="video-num">6</span><a href="https://youtu.be/fiuc8ae0YjA" target="_blank">Will — Lección de gramática inglesa</a></li>
+      <li><span class="video-num">6.1</span><a href="https://youtu.be/pSXLl3wW4XI" target="_blank">Futuro simple en inglés: cómo usar will y won't</a></li>
+      <li><span class="video-num">6.2</span><a href="https://youtu.be/TCFr-UEqnbI" target="_blank">Futuro simple en inglés usando auxiliar will</a></li>
+      <li><span class="video-num">6.3</span><a href="https://youtu.be/WGUz8X3Qnfc" target="_blank">Uso de will en futuro simple</a></li>
+      <li><span class="video-num">6.4</span><a href="https://youtu.be/YpnCLzryb-E" target="_blank">Expresiones de tiempo en el futuro, adverbs of time</a></li>
+      <li><span class="video-num">6.5</span><a href="https://youtu.be/V8InBp74FYg" target="_blank">Aprende en inglés los adverbios de tiempo</a></li>
+      <li><span class="video-num">6.6</span><a href="https://youtu.be/gyo8ntBIGn8" target="_blank">Como hacer una historieta</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PROG 7 -->
+<section class="section prog" id="prog7">
+  <div class="section-header">
+    <div class="section-tag">Prog. 7</div>
+    <div class="section-info">
+      <h2>Simple Present — Habits, Routines & Facts</h2>
+      <div class="objetivo">Practices the simple present to reinforce written and oral expression of habits, routines, facts, and feelings through summaries and other strategies.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">🔁</div>
+      <h4>Simple Present Uses</h4>
+      <p>Used for habits, routines, permanent facts, and general truths. <code>The sun rises in the east.</code> <code>I brush my teeth every morning.</code></p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">👤</div>
+      <h4>Third Person -S</h4>
+      <p>Add <code>-s</code> or <code>-es</code> for he/she/it: <code>He plays</code>, <code>She watches</code>, <code>It goes</code>. Negative: <code>doesn't</code>. Question: <code>Does he...?</code></p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">⏰</div>
+      <h4>Frequency Adverbs</h4>
+      <p><code>always</code> (100%) · <code>usually</code> (80%) · <code>often</code> (60%) · <code>sometimes</code> (40%) · <code>rarely</code> (20%) · <code>never</code> (0%)</p>
+    </div>
+  </div>
+
+  <div class="examples">
+    <h4>Quick Examples</h4>
+    <ul>
+      <li>I always wake up at 7 AM on weekdays.</li>
+      <li>She usually reads before bed.</li>
+      <li>Water boils at 100°C. (general fact)</li>
+      <li>He doesn't eat meat. (permanent habit)</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Progression 7</h3>
+    <ul class="video-list">
+      <li><span class="video-num">7</span><a href="https://youtu.be/sfjUz-Oyq5E" target="_blank">Presente simple en inglés. Simple Present Tense.</a></li>
+      <li><span class="video-num">7.1</span><a href="https://youtu.be/wtTAdfyejH0" target="_blank">Present simple</a></li>
+      <li><span class="video-num">7.2</span><a href="https://youtu.be/m0kTGL6Flzg" target="_blank">Presente simple en inglés</a></li>
+      <li><span class="video-num">7.3</span><a href="https://youtu.be/KVuYDoZPGBQ" target="_blank">Tiempo presente simple en inglés</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PROG 8 -->
+<section class="section prog" id="prog8">
+  <div class="section-header">
+    <div class="section-tag">Prog. 8</div>
+    <div class="section-info">
+      <h2>Zero Conditional — Cause & Effect</h2>
+      <div class="objetivo">Uses the zero conditional to comment on cause-and-effect events and daily life situations, through the creation of infographics and other strategies.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">0️⃣</div>
+      <h4>Zero Conditional Structure</h4>
+      <p><code>If + present simple, present simple</code>. Used for universal truths, scientific facts, and things that always happen as a result of something else.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔗</div>
+      <h4>Cause & Effect</h4>
+      <p>The condition always produces the same result. Both clauses can be reversed: "Water boils if you heat it to 100°C." = "If you heat water to 100°C, it boils."</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📊</div>
+      <h4>Infographic Context</h4>
+      <p>Perfect for creating visual guides: "If you recycle, you help the planet." "If plants don't get sunlight, they die."</p>
+    </div>
+  </div>
+
+  <div class="examples">
+    <h4>Quick Examples</h4>
+    <ul>
+      <li>If you heat ice, it melts.</li>
+      <li>Plants die if they don't get water.</li>
+      <li>If you mix blue and yellow, you get green.</li>
+      <li>If it rains, the streets get wet.</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Progression 8</h3>
+    <ul class="video-list">
+      <li><span class="video-num">8</span><a href="https://youtu.be/Nkx00g2njo0" target="_blank">Zero conditional en inglés</a></li>
+      <li><span class="video-num">8.1</span><a href="https://youtu.be/PDtUTAwMGDQ" target="_blank">El condicional 0 (cero)</a></li>
+      <li><span class="video-num">8.2</span><a href="https://youtu.be/-J0blP0MlCE" target="_blank">Zero conditional</a></li>
+      <li><span class="video-num">8.3</span><a href="https://youtu.be/ELzm1oefa3g" target="_blank">Condicional cero en inglés</a></li>
+      <li><span class="video-num">8.4</span><a href="https://youtu.be/hgTxBYNlbT0" target="_blank">¿Cómo hacer una infografía?</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PROG 9 -->
+<section class="section prog" id="prog9">
+  <div class="section-header">
+    <div class="section-tag">Prog. 9</div>
+    <div class="section-info">
+      <h2>First Conditional — Present Situations & Future Consequences</h2>
+      <div class="objetivo">Practices the first conditional to talk about present situations that will have a consequence or effect in the future, through the creation of posters and other strategies.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">1️⃣</div>
+      <h4>First Conditional Structure</h4>
+      <p><code>If + present simple, will + base verb</code>. Used for real, possible situations in the present or future. The result is likely to happen.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🎯</div>
+      <h4>Real & Likely Situations</h4>
+      <p>Differs from zero conditional: these are specific situations, not universal truths. "If I study, I will pass." (specific to me, now)</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🪧</div>
+      <h4>Poster Context</h4>
+      <p>Great for awareness campaigns: "If you litter, you will harm the environment." "If we recycle, our city will be cleaner."</p>
+    </div>
+  </div>
+
+  <div class="examples">
+    <h4>Quick Examples</h4>
+    <ul>
+      <li>If I study hard, I will pass the exam.</li>
+      <li>If it rains tomorrow, we won't go to the park.</li>
+      <li>She will be happy if you call her.</li>
+      <li>If they don't hurry, they will miss the bus.</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Progression 9</h3>
+    <ul class="video-list">
+      <li><span class="video-num">9</span><a href="https://youtu.be/xuUzXD1VTig" target="_blank">Primer condicional</a></li>
+      <li><span class="video-num">9.1</span><a href="https://youtu.be/uVuxYTvyOiw" target="_blank">Primer condicional</a></li>
+      <li><span class="video-num">9.2</span><a href="https://youtu.be/hT5PWuuxaKM" target="_blank">El condicional 1 en inglés</a></li>
+      <li><span class="video-num">9.3</span><a href="https://youtu.be/rvmcGCDYhvQ" target="_blank">First conditional</a></li>
+      <li><span class="video-num">9.4</span><a href="https://youtu.be/Skx96VF43mY" target="_blank">El primer condicional en inglés</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PROG 10 -->
+<section class="section prog" id="prog10">
+  <div class="section-header">
+    <div class="section-tag">Prog. 10</div>
+    <div class="section-info">
+      <h2>Present Perfect with Adverbs — Yet, Already, Just, Ever, Never</h2>
+      <div class="objetivo">Uses adverbs yet, already, just, recently, lately, ever, never to construct expressions of past events that may or may not continue in the present, through songbooks and other strategies.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">⏳</div>
+      <h4>Present Perfect Structure</h4>
+      <p><code>Subject + have/has + past participle</code>. Connects the past to the present. Focuses on the result, not when it happened.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📌</div>
+      <h4>Key Adverbs</h4>
+      <p><code>just</code> = very recently · <code>already</code> = sooner than expected · <code>yet</code> = expected but not done · <code>ever</code> = at any time · <code>never</code> = at no time</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🎵</div>
+      <h4>Songbook Context</h4>
+      <p>Analyze song lyrics that use present perfect: "I have never felt this way before." "She has already left the building." Common in pop and rock songs.</p>
+    </div>
+  </div>
+
+  <div class="examples">
+    <h4>Quick Examples</h4>
+    <ul>
+      <li>I have just finished my homework.</li>
+      <li>Have you ever visited Mexico City?</li>
+      <li>She hasn't called yet.</li>
+      <li>We have already seen that movie.</li>
+      <li>He has never tried sushi.</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Progression 10</h3>
+    <ul class="video-list">
+      <li><span class="video-num">10</span><a href="https://youtu.be/_pbsLCIRRIY" target="_blank">Present perfect</a></li>
+      <li><span class="video-num">10.1</span><a href="https://youtu.be/KZA_v0lzq_U" target="_blank">Just, already & yet con el present perfect</a></li>
+      <li><span class="video-num">10.2</span><a href="https://youtu.be/KZA_v0lzq_U" target="_blank">Already, still & yet</a></li>
+      <li><span class="video-num">10.3</span><a href="https://youtu.be/Eoxx2ptKO6c" target="_blank">Present perfect tense with adverbs – Just, Ever, Never, Still, Yet, Already</a></li>
+      <li><span class="video-num">10.4</span><a href="https://youtu.be/E4UlJwhR6M0" target="_blank">Just, already, yet and still</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PROG 11 -->
+<section class="section prog" id="prog11">
+  <div class="section-header">
+    <div class="section-tag">Prog. 11</div>
+    <div class="section-info">
+      <h2>Regular & Irregular Verbs in Past Tense</h2>
+      <div class="objetivo">Groups regular and irregular verbs in the past to identify their use in past expressions and present perfect, through videos and brochures.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">📢</div>
+      <h4>Pronunciation of Regular Past Verbs</h4>
+      <p>Three pronunciations for <code>-ed</code>: /t/ (worked, stopped) · /d/ (played, lived) · /ɪd/ (wanted, needed). Depends on the final sound of the verb.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📋</div>
+      <h4>Most Common Irregular Verbs</h4>
+      <p><code>go→went</code> · <code>see→saw</code> · <code>have→had</code> · <code>make→made</code> · <code>take→took</code> · <code>come→came</code> · <code>get→got</code> · <code>know→knew</code></p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🔁</div>
+      <h4>Simple Past vs. Present Perfect</h4>
+      <p>Simple Past: action finished at a specific time. Present Perfect: action with connection to now. "I <em>went</em> to Paris in 2020" vs. "I <em>have been</em> to Paris."</p>
+    </div>
+  </div>
+
+  <div class="examples">
+    <h4>Quick Examples</h4>
+    <ul>
+      <li>I walked to school yesterday. (regular /t/)</li>
+      <li>She played the guitar at the concert. (regular /d/)</li>
+      <li>We visited our grandma last weekend. (regular /ɪd/)</li>
+      <li>He went to the store and bought some milk. (irregular)</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Progression 11</h3>
+    <ul class="video-list">
+      <li><span class="video-num">11</span><a href="https://youtu.be/I1UI56Ioi4c" target="_blank">Pronunciación de verbos regulares en pasado</a></li>
+      <li><span class="video-num">11.1</span><a href="https://youtu.be/YKxSZsSRaEY" target="_blank">Cómo pronunciar en pasado los verbos regulares en inglés</a></li>
+      <li><span class="video-num">11.2</span><a href="https://youtu.be/n6ScysagzoE" target="_blank">Verbos regulares e irregulares en pasado simple en inglés</a></li>
+      <li><span class="video-num">11.3</span><a href="https://youtu.be/XJkae-4AUR4" target="_blank">Reglas para pronunciar correctamente verbos regulares en pasado</a></li>
+      <li><span class="video-num">11.4</span><a href="https://youtu.be/_7NaL_dpxls" target="_blank">Verbos irregulares en inglés: Los verbos irregulares más comunes</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- ===== FORMATIVE PURPOSES ===== -->
+<div class="part-header">
+  <h2>📗 Formative Purposes — Additional Topics</h2>
+  <p>Five additional content blocks covering daily life English in context</p>
+</div>
+
+<!-- PF 1 -->
+<section class="section prop" id="pf1">
+  <div class="section-header">
+    <div class="section-tag" style="background:#2e7d4f;">PF 1</div>
+    <div class="section-info">
+      <h2>Daily Routines & School Activities</h2>
+      <div class="objetivo">Describes daily routines and everyday activities at home, school, or in the community. Recognizes frequent actions and organizes them in time.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">🌅</div>
+      <h4>Daily Routines</h4>
+      <p>Key vocabulary: wake up, get dressed, brush teeth, have breakfast, go to school, do homework, have dinner, go to bed. Use with frequency adverbs.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🏫</div>
+      <h4>School & Home Activities</h4>
+      <p>study, take notes, attend class, cook, clean the house, do the laundry, water the plants, walk the dog, set the table.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">⏱️</div>
+      <h4>Time Expressions & Schedules</h4>
+      <p><code>at 7 AM</code> · <code>in the morning</code> · <code>at noon</code> · <code>in the afternoon</code> · <code>at night</code> · <code>on weekdays</code> · <code>on weekends</code></p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Formative Purpose 1</h3>
+    <ul class="video-list">
+      <li><span class="video-num">1.1</span><a href="https://youtu.be/KVuYDoZPGBQ" target="_blank">Video 1.1</a></li>
+      <li><span class="video-num">1.2</span><a href="https://youtu.be/J5cOgHAuYew" target="_blank">Video 1.2</a></li>
+      <li><span class="video-num">1.3</span><a href="https://youtu.be/MoO3D00z-ck" target="_blank">Video 1.3</a></li>
+      <li><span class="video-num">1.4</span><a href="https://youtu.be/WC2tzXPIWMs" target="_blank">Video 1.4</a></li>
+      <li><span class="video-num">1.5</span><a href="https://youtu.be/cL11bWQMuQU" target="_blank">Video 1.5</a></li>
+      <li><span class="video-num">1.6</span><a href="https://youtu.be/6j3r452hbUA" target="_blank">Video 1.6</a></li>
+      <li><span class="video-num">1.7</span><a href="https://youtu.be/Fr00BsHUmxU" target="_blank">Video 1.7</a></li>
+      <li><span class="video-num">1.8</span><a href="https://youtu.be/7tLWlIPkMh0" target="_blank">Video 1.8</a></li>
+      <li><span class="video-num">1.9</span><a href="https://youtu.be/qaYJICRTei8" target="_blank">Video 1.9</a></li>
+      <li><span class="video-num">1.10</span><a href="https://youtu.be/7tLWlIPkMh0" target="_blank">Video 1.10</a></li>
+      <li><span class="video-num">1.11</span><a href="https://youtu.be/q4Fp3edXoPo" target="_blank">Video 1.11</a></li>
+      <li><span class="video-num">1.12</span><a href="https://youtu.be/zN2ft9UDvIw" target="_blank">Video 1.12</a></li>
+      <li><span class="video-num">1.13</span><a href="https://youtu.be/kdHYbp5dB6Q" target="_blank">Video 1.13</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PF 2 -->
+<section class="section prop" id="pf2">
+  <div class="section-header">
+    <div class="section-tag" style="background:#2e7d4f;">PF 2</div>
+    <div class="section-info">
+      <h2>Free Time & Other People's Activities</h2>
+      <div class="objetivo">Talks about what other people do in their free time and when they do it. Relates activities to times of the day or week.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">🎮</div>
+      <h4>Hobbies & Leisure Activities</h4>
+      <p>play video games, listen to music, paint, read, cook, dance, swim, watch movies, hang out with friends, go hiking, play sports.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">❓</div>
+      <h4>Questions with Do/Does</h4>
+      <p><code>Do you play basketball?</code> → Yes, I do / No, I don't. <code>Does she like painting?</code> → Yes, she does / No, she doesn't.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">📅</div>
+      <h4>Days & Times of Day</h4>
+      <p>on Monday, on the weekend · in the morning, in the afternoon, at night · every Tuesday, twice a week, once a month.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Formative Purpose 2</h3>
+    <ul class="video-list">
+      <li><span class="video-num">2.1</span><a href="https://youtu.be/zQC8-IuWXeI" target="_blank">Video 2.1</a></li>
+      <li><span class="video-num">2.2</span><a href="https://youtu.be/Q8uM69aN95E" target="_blank">Video 2.2</a></li>
+      <li><span class="video-num">2.3</span><a href="https://youtu.be/6aS8yY3ujaI" target="_blank">Video 2.3</a></li>
+      <li><span class="video-num">2.4</span><a href="https://youtu.be/KQnVMMXAl30" target="_blank">Video 2.4</a></li>
+      <li><span class="video-num">2.5</span><a href="https://youtu.be/o24tpCah7Q4" target="_blank">Video 2.5</a></li>
+      <li><span class="video-num">2.6</span><a href="https://youtu.be/jC26rSPQbuo" target="_blank">Video 2.6</a></li>
+      <li><span class="video-num">2.7</span><a href="https://youtu.be/jC26rSPQbuo" target="_blank">Video 2.7</a></li>
+      <li><span class="video-num">2.8</span><a href="https://youtu.be/fUpt_nASmxo" target="_blank">Video 2.8</a></li>
+      <li><span class="video-num">2.9</span><a href="https://youtu.be/5ChpZ8D0UfU" target="_blank">Video 2.9</a></li>
+      <li><span class="video-num">2.10</span><a href="https://youtu.be/9cFPTQIChUA" target="_blank">Video 2.10</a></li>
+      <li><span class="video-num">2.11</span><a href="https://youtu.be/1tsZGkKH25w" target="_blank">Video 2.11</a></li>
+      <li><span class="video-num">2.12</span><a href="https://youtu.be/5QjpbmeEZ48" target="_blank">Video 2.12</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PF 3 -->
+<section class="section prop" id="pf3">
+  <div class="section-header">
+    <div class="section-tag" style="background:#2e7d4f;">PF 3</div>
+    <div class="section-info">
+      <h2>Can / Can't — Abilities & Permission</h2>
+      <div class="objetivo">Expresses abilities and asks or gives permission in everyday situations. Recognizes what can or cannot be done.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">💪</div>
+      <h4>Can — Ability</h4>
+      <p>Used to express what someone is able to do. <code>I can swim.</code> <code>She can play the guitar.</code> <code>He can't drive yet.</code></p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🚦</div>
+      <h4>Can — Permission</h4>
+      <p>Used to ask for or give permission. <code>Can I use your phone?</code> <code>You can go now.</code> <code>You can't eat in class.</code></p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🏠</div>
+      <h4>Classroom & Home Rules</h4>
+      <p>You can use a dictionary. · You can't cheat on tests. · Can I go to the bathroom? · Students can't use phones during class.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Formative Purpose 3</h3>
+    <ul class="video-list">
+      <li><span class="video-num">3.1</span><a href="https://youtu.be/_ulG6fKv85g" target="_blank">Video 3.1</a></li>
+      <li><span class="video-num">3.2</span><a href="https://youtu.be/fjMHgniNCQc" target="_blank">Video 3.2</a></li>
+      <li><span class="video-num">3.3</span><a href="https://youtu.be/EAFQ9Pj_hSM" target="_blank">Video 3.3</a></li>
+      <li><span class="video-num">3.4</span><a href="https://www.youtube.com/live/3r2yNP4tNa8" target="_blank">Video 3.4</a></li>
+      <li><span class="video-num">3.5</span><a href="https://youtu.be/JhfmfzE_-RE" target="_blank">Video 3.5</a></li>
+      <li><span class="video-num">3.6</span><a href="https://youtu.be/_VcYCIAlpOE" target="_blank">Video 3.6</a></li>
+      <li><span class="video-num">3.7</span><a href="https://youtu.be/Y98Don_3dRI" target="_blank">Video 3.7</a></li>
+      <li><span class="video-num">3.8</span><a href="https://youtu.be/Hl_gwY4x6gA" target="_blank">Video 3.8</a></li>
+      <li><span class="video-num">3.9</span><a href="https://youtu.be/vZxByqDwNMQ" target="_blank">Video 3.9</a></li>
+      <li><span class="video-num">3.10</span><a href="https://youtu.be/xOXcnpCbr3I" target="_blank">Video 3.10</a></li>
+      <li><span class="video-num">3.11</span><a href="https://youtu.be/zS_fDkN6Xxs" target="_blank">Video 3.11</a></li>
+      <li><span class="video-num">3.12</span><a href="https://youtu.be/L8EBdTtgqa8" target="_blank">Video 3.12</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PF 4 -->
+<section class="section prop" id="pf4">
+  <div class="section-header">
+    <div class="section-tag" style="background:#2e7d4f;">PF 4</div>
+    <div class="section-info">
+      <h2>Describing People, Clothes & Weather</h2>
+      <div class="objetivo">Describes people, clothing, and weather while respecting diversity and cultural context. Uses language to observe without judgment.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">👤</div>
+      <h4>Physical Descriptions</h4>
+      <p>tall/short, thin/heavy, young/old, curly/straight hair, brown/blue eyes. Use <code>to be</code> and <code>to have</code>: "She is tall and has long dark hair."</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">👕</div>
+      <h4>Clothing & Accessories</h4>
+      <p>Present continuous for descriptions: "He is wearing a red jacket and jeans." Possessive adjectives: "her blue dress," "their school uniform."</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🌦️</div>
+      <h4>Weather & Seasons</h4>
+      <p>It's sunny/cloudy/rainy/windy/foggy/snowy. In spring it's warm. In winter it's cold. Weather affects what people wear every day.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Formative Purpose 4</h3>
+    <ul class="video-list">
+      <li><span class="video-num">4.1</span><a href="https://youtu.be/10ffzPn1rdw" target="_blank">Video 4.1</a></li>
+      <li><span class="video-num">4.2</span><a href="https://youtu.be/9p-_NhWuuZQ" target="_blank">Video 4.2</a></li>
+      <li><span class="video-num">4.3</span><a href="https://youtu.be/O-pELo5MMkQ" target="_blank">Video 4.3</a></li>
+      <li><span class="video-num">4.4</span><a href="https://youtu.be/k0gqw6U_5LA" target="_blank">Video 4.4</a></li>
+      <li><span class="video-num">4.5</span><a href="https://youtu.be/8CizVFqoBxs" target="_blank">Video 4.5</a></li>
+      <li><span class="video-num">4.6</span><a href="https://youtu.be/jni7wpcfn9s" target="_blank">Video 4.6</a></li>
+      <li><span class="video-num">4.7</span><a href="https://youtu.be/LSq1ySdeqmY" target="_blank">Video 4.7</a></li>
+      <li><span class="video-num">4.8</span><a href="https://youtu.be/qfImtPRIRGc" target="_blank">Video 4.8</a></li>
+      <li><span class="video-num">4.9</span><a href="https://youtu.be/lGkxRXamy7Y" target="_blank">Video 4.9</a></li>
+      <li><span class="video-num">4.10</span><a href="https://youtu.be/FbsdPGHeyOo" target="_blank">Video 4.10</a></li>
+      <li><span class="video-num">4.11</span><a href="https://youtu.be/2yz0hmg2hQE" target="_blank">Video 4.11</a></li>
+      <li><span class="video-num">4.12</span><a href="https://youtu.be/TXR4uaBrGIM" target="_blank">Video 4.12</a></li>
+      <li><span class="video-num">4.13</span><a href="https://youtu.be/BpMicC0AWNE" target="_blank">Video 4.13</a></li>
+      <li><span class="video-num">4.14</span><a href="https://youtu.be/x26avfZR5XI" target="_blank">Video 4.14</a></li>
+      <li><span class="video-num">4.15</span><a href="https://youtu.be/QPdZ38r8lGU" target="_blank">Video 4.15</a></li>
+      <li><span class="video-num">4.16</span><a href="https://youtu.be/JBfJKA7EUug" target="_blank">Video 4.16</a></li>
+      <li><span class="video-num">4.17</span><a href="https://youtu.be/F4-z7yl5pTI" target="_blank">Video 4.17</a></li>
+      <li><span class="video-num">4.18</span><a href="https://youtu.be/JDgExp6JZAA" target="_blank">Video 4.18</a></li>
+    </ul>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PF 5 -->
+<section class="section prop" id="pf5">
+  <div class="section-header">
+    <div class="section-tag" style="background:#2e7d4f;">PF 5</div>
+    <div class="section-info">
+      <h2>Comparatives — Comparing People, Places & Objects</h2>
+      <div class="objetivo">Compares people, places, and objects in familiar contexts. Uses adjectives to express differences with respect.</div>
+    </div>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-icon">📏</div>
+      <h4>Comparatives — Short Adjectives</h4>
+      <p>Add <code>-er + than</code>: <code>tall → taller than</code>, <code>fast → faster than</code>, <code>big → bigger than</code>, <code>hot → hotter than</code>.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">🏆</div>
+      <h4>Comparatives — Long Adjectives</h4>
+      <p>Use <code>more + adjective + than</code>: <code>more interesting than</code>, <code>more expensive than</code>, <code>more comfortable than</code>.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">❤️</div>
+      <h4>Preferences & Choices</h4>
+      <p>Useful for expressing opinions: "I prefer the mountains to the beach because they are quieter." "Dogs are friendlier than cats."</p>
+    </div>
+  </div>
+
+  <div class="examples">
+    <h4>Quick Examples</h4>
+    <ul>
+      <li>Tijuana is bigger than Ensenada.</li>
+      <li>English is more interesting than I thought.</li>
+      <li>My backpack is heavier than yours.</li>
+      <li>The new phone is more expensive than the old one.</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h3>🎬 Support Videos — Formative Purpose 5</h3>
+    <ul class="video-list">
+      <li><span class="video-num">5.1</span><a href="https://youtu.be/81mDpzz4rrE" target="_blank">Video 5.1</a></li>
+      <li><span class="video-num">5.2</span><a href="https://youtu.be/AQI0s6i6o1k" target="_blank">Video 5.2</a></li>
+      <li><span class="video-num">5.3</span><a href="https://youtu.be/x2_-XmYDH04" target="_blank">Video 5.3</a></li>
+      <li><span class="video-num">5.4</span><a href="https://youtu.be/IE2PnyNAgFI" target="_blank">Video 5.4</a></li>
+      <li><span class="video-num">5.5</span><a href="https://youtu.be/LwygDyu72Ew" target="_blank">Video 5.5</a></li>
+      <li><span class="video-num">5.6</span><a href="https://youtu.be/Mvt3Xjp3TyU" target="_blank">Video 5.6</a></li>
+      <li><span class="video-num">5.7</span><a href="https://youtu.be/Ahj8Vr6MUBA" target="_blank">Video 5.7</a></li>
+      <li><span class="video-num">5.8</span><a href="https://youtu.be/vkARosI9hCk" target="_blank">Video 5.8</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>English · Web Project Week 2 · April 2026</strong></p>
+  <p style="margin-top:8px;">All videos belong to their respective creators on YouTube. Used for educational purposes only.</p>
+</footer>
+
+</body>
+</html>
